@@ -6,7 +6,7 @@ A password-protected, mobile-first web app I built to speed up my daily routine 
 
 **Live:** https://lautaroreche.github.io/daily-routine-assistant/ (password required)
 
-**Version:** 2.29.2
+**Version:** 2.30.0
 
 ## Sections
 Everything is reached from the **☰ menu** at the top left of each screen, grouped by Team, Shift, Packing, Pallet prepare, Settings and Your data. The header always shows where you are, e.g. *Shift > To Do* or *Settings > Products*.
@@ -24,20 +24,14 @@ Opens by default.
 
 ### Traceability
 Morning picking of ingredients for the production team.
-- One compact line per item (name, batch, code, Given, done) so most of the sheet fits on one screen.
+- One compact line per item (name, + batch, batch, code, note, done) so most of the sheet fits on one screen.
 - Same filters as Stock: place (with the items still to do in each), suppliers checklist and A–Z / Sheet order; supplier and place shared with Stock.
 - Batch codes in Julian date format (`DDD-SS`), where `SS` is the supplier's traceability code from Settings; adjust with `+` / `−` or type the day.
 - Base batches come from the latest paper sheet: a new one replaces the one on the phone (newer or older) and then works as a minimum.
-- Several batches per item when needed (`+ batch` / `− batch` under the name, which removes the last one); each new day starts with only the newest one.
-- **Given** box for the quantity handed over so far and done tick; every item starts the day open.
+- Several batches per item when needed: the stack button with + left of the batch adds one, the one with − on the last batch removes it; each new day starts with only the newest one.
+- **Note** box for anything (quantity given, missing…), which marks the item amber until it's done, and done tick; every item starts the day open.
 - kg → boxes calculator for items requested by weight.
 - Items come from **Settings › Products** (the ones ticked for Traceability); nothing is added or edited here.
-
-### Received
-What arrived and when, to answer "when did we get it?".
-- Log each delivery: product, quantity, julian (today by default) and, if wanted, the use by.
-- The list goes day by day, newest first, with the batch code (`DDD-SS`) of each product; filter by supplier or find a product by name.
-- Kept 120 days; a wrong entry is deleted with × (two taps).
 
 ### Handover
 Shift handover report for the WhatsApp group.
@@ -49,6 +43,7 @@ Shift handover report for the WhatsApp group.
 - Everything returns to its defaults every day.
 
 ### Stock
+- **Start count**: a guided count that walks Fridge → Goods in → Warehouse in the order of the paper sheet, one product at a time: its name, last count and unit, a phone-style keypad for the number, **Rows** for products on pallets (rows × units per row), and ✓ (or a swipe) to save and move on. A short stop between places, a list of what's below the reorder point at the end, and it resumes where you left it the same day.
 Daily stock count of every product on the paper stock sheet.
 - Starts from the previous day's count; `+` / `−` or type the number.
 - Place selector (All, Fridge, Goods in, Warehouse) with the number of products in each, to count one area at a time.
@@ -61,13 +56,13 @@ Daily stock count of every product on the paper stock sheet.
 - *Manage*: reorder point per product (the only thing edited here).
 
 ### Packing
-- **Picklist**: split into Trays / Lids (grouped by size, each option with its code, maker and material), Boxes and Condiments, with carton photos, flat and assembled photos of the boxes (with a size reference) and an overview photo of all trays.
+- **Picklist**: one card per group with a coloured title (M, L, XL and Dragon tray, Snack and Poke bowl tray & lid, Boxes, Condiments); each option shows only what tells it apart (code, maker, material) and its photo, with carton photos, flat and assembled photos of the boxes (with a size reference) and an overview photo of all trays.
 - **Sushi**: every sushi tray with its photo and contents (pieces in bold); missing photos are flagged.
 - **Packing**: the packings of each client, with the cardboard box they go in, the name on the case when it differs from the dispatch sheet, and the sushi trays they carry (quantity and tray size).
 - *Manage* in every tab: rename, edit contents or details, change the type and colour, add or remove items, and take or replace photos.
 
 ### Pallet prepare
-- **Goods in** and **Warehouse**: two pallet lists, each with its own items. The Warehouse one is what goes on the pallet outside, grouped by unit (box, pack, bottle, roll…) with `+` / `−` per item. A preview shows the message and **Copy list** puts it on the clipboard to paste in WhatsApp; products at 0 are left out. Quantities stay until changed, and a Reset button (two taps) brings back the defaults.
+- **Goods in** and **Warehouse**: two pallet lists, each with its own items. The Warehouse one is what goes on the pallet outside, grouped by unit (box, pack, bottle or unit) with `+` / `−` per item. Only products from **Settings › Products** can be added. A preview shows the message and **Copy list** puts it on the clipboard to paste in WhatsApp; products at 0 are left out. Quantities stay until changed, and a Reset button (two taps) brings back the defaults.
 - *Manage*: add products from **Settings › Products** or type items that aren't there (gloves, labels…), with their unit; change the unit or order, or remove them.
 
 ### ⚙️ Settings
@@ -79,9 +74,12 @@ Daily stock count of every product on the paper stock sheet.
 - Each section is an isolated module (scoped CSS, independent state); an error in one section can't break the others; the small helpers they all need (building elements, two-tap confirm, copy to clipboard, the date in the header) are shared once.
 - **Base data and app logic are separate.** Everything fixed (daily tasks, items with minimum batch codes, stock settings, packing catalogue and photos, roster) lives in a base data file that is embedded into the app when it is built. A new base version updates every phone while keeping what was added on the phone itself. The base file is kept private and is not part of this repository.
 - Day-to-day data is stored on the device (`localStorage`, and IndexedDB for photos). It never leaves the phone.
-- The published page is encrypted with [StatiCrypt](https://github.com/robinmoisson/staticrypt) (AES-256): the repository only contains ciphertext. Sessions last a week; *Log out* in the menu forgets the password on that phone without touching the data.
+- The published page is encrypted with [StatiCrypt](https://github.com/robinmoisson/staticrypt) (AES-256): the repository only contains ciphertext. Once logged in, the session never expires; *Log out* in the menu forgets the password on that phone without touching the data.
 - A strict Content Security Policy only lets the page run its own scripts (listed by hash), blocks every outgoing connection and refuses to run inside another site's frame.
 - Open Graph tags and `preview.png` give the link a proper preview when shared.
+
+## Day report
+**Download day report** (in the menu, under Your data) puts everything the app knows about today on one page: who is where, every task and whether it was done, each batch code used with its note, the handover, the stock count item by item and the pallet lists. The phone's print dialog saves it as a PDF (*Daily report YYYY-MM-DD*), a simple record to look back on.
 
 ## Your data between devices
 **Export backup** (in the menu) packs everything entered on the device (ticks, counts, batches, tasks, edits, uploaded roster and photos) into a `.json` file encrypted with a password chosen at export (AES-256-GCM, key derived with PBKDF2-SHA256), so the file is unreadable if it ends up in the wrong place. **Import backup** on another phone or computer asks for that password, only accepts this app's own data, checks every value and restores it after confirmation, without touching the login.
