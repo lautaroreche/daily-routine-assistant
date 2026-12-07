@@ -6,7 +6,7 @@ A password-protected, mobile-first web app I built to speed up my daily routine 
 
 **Live:** https://lautaroreche.github.io/daily-routine-assistant/ (password required)
 
-**Version:** 2.30.0
+**Version:** 2.31.0
 
 ## Sections
 Everything is reached from the **☰ menu** at the top left of each screen, grouped by Team, Shift, Packing, Pallet prepare, Settings and Your data. The header always shows where you are, e.g. *Shift > To Do* or *Settings > Products*.
@@ -43,31 +43,31 @@ Shift handover report for the WhatsApp group.
 - Everything returns to its defaults every day.
 
 ### Stock
-- **Start count**: a guided count that walks Fridge → Goods in → Warehouse in the order of the paper sheet, one product at a time: its name, last count and unit, a phone-style keypad for the number, **Rows** for products on pallets (rows × units per row), and ✓ (or a swipe) to save and move on. A short stop between places, a list of what's below the reorder point at the end, and it resumes where you left it the same day.
+- **Start interactive stock**: an assistant to count faster, Fridge → Goods in → Warehouse in the order of the paper sheet, one product at a time. Each card shows the last count (with its conversion, e.g. kg) and the reorder point; today's count starts at *–* (nothing entered yet, unlike 0) and is typed on a one-hand keypad of whole numbers, with **Rows** for products on pallets. Close to the reorder point the screen turns yellow and below it red, with an *order* alert. ✓ (or a swipe) saves and goes straight on, into the next place without stopping; the places on top jump to another one (what's left stays to do) and it only ends when everything is counted: a short congrats and back to the normal Stock screen. The header and the menu stay usable, and it resumes where you left it the same day.
 Daily stock count of every product on the paper stock sheet.
 - Starts from the previous day's count; `+` / `−` or type the number.
 - Place selector (All, Fridge, Goods in, Warehouse) with the number of products in each, to count one area at a time.
 - Suppliers button that opens a checklist (main suppliers ticked by default), combinable with the place.
 - A–Z by default, with a Sheet option that follows the paper stock sheet to copy the numbers easily.
 - Unit per product and automatic equivalences (e.g. `3 BOX = 13.5 kg`).
-- **Rows** on products stacked on pallets: count the rows with big +/− buttons and *Use* puts rows × units per row in the count. Units per row are set in *Manage*, next to the reorder point.
+- **Rows** (the calculator button left of the `−`) on products stacked on pallets: count the rows with big +/− buttons and *Use* puts rows × units per row in the count. Units per row are set in *Manage*, next to the reorder point.
 - Reorder points: products turn yellow when close and red when below.
 - Products come from **Settings › Products** (the ones ticked for Stock).
 - *Manage*: reorder point per product (the only thing edited here).
 
 ### Packing
-- **Picklist**: one card per group with a coloured title (M, L, XL and Dragon tray, Snack and Poke bowl tray & lid, Boxes, Condiments); each option shows only what tells it apart (code, maker, material) and its photo, with carton photos, flat and assembled photos of the boxes (with a size reference) and an overview photo of all trays.
+- **Picklist**: one card per group, each in its own tone of red (M, L, XL and Dragon tray, Snack and Poke bowl tray & lid, Boxes, Condiments); each option shows only what tells it apart (code, maker, material) and its photo, with carton photos, flat and assembled photos of the boxes (with a size reference) and an overview photo of all trays.
 - **Sushi**: every sushi tray with its photo and contents (pieces in bold); missing photos are flagged.
 - **Packing**: the packings of each client, with the cardboard box they go in, the name on the case when it differs from the dispatch sheet, and the sushi trays they carry (quantity and tray size).
 - *Manage* in every tab: rename, edit contents or details, change the type and colour, add or remove items, and take or replace photos.
 
 ### Pallet prepare
-- **Goods in** and **Warehouse**: two pallet lists, each with its own items. The Warehouse one is what goes on the pallet outside, grouped by unit (box, pack, bottle or unit) with `+` / `−` per item. Only products from **Settings › Products** can be added. A preview shows the message and **Copy list** puts it on the clipboard to paste in WhatsApp; products at 0 are left out. Quantities stay until changed, and a Reset button (two taps) brings back the defaults.
+- **Goods in** and **Warehouse**: two pallet lists, each with its own items. The Warehouse one is what goes on the pallet outside. One list: product, `−` quantity `+`, and its unit (box, pack, bottle or unit); the message groups them by unit. Only products from **Settings › Products** can be added. A preview shows the message and **Copy list** puts it on the clipboard to paste in WhatsApp; products at 0 are left out. Quantities stay until changed, and a Reset button (two taps) brings back the defaults.
 - *Manage*: add products from **Settings › Products** or type items that aren't there (gloves, labels…), with their unit; change the unit or order, or remove them.
 
 ### ⚙️ Settings
-- **Suppliers**: the single list of suppliers for the whole app, with traceability code (required; no two suppliers share one), colour, order and ★ main ones (ticked by *Main ones* in the filters). Add, rename, change the code, reorder or remove (blocked while a product uses it); Traceability codes, Stock and both supplier filters update straight away.
-- **Products**: the single product catalogue. A grid with each product (supplier · place · unit) and ticks for **Traceability** and **Stock**; add a product with its supplier and place, both required and only from the lists (Fridge, Goods in or Warehouse; its batch code follows) and tick where it belongs, tap one to rename it, change supplier, place or unit, or delete it.
+- **Suppliers**: the single list of suppliers for the whole app, with traceability code (required; no two suppliers share one), colour and ★ main ones (ticked by *Main ones* in the filters), always in code order. Add one with its name, code and ★ (if it's a main one); rename, change the code or remove (blocked while a product uses it); Traceability codes, Stock and both supplier filters update straight away.
+- **Products**: the single product catalogue, A–Z, with the same filters as Traceability (place and suppliers). A grid with each product (supplier · place · unit) and ticks for **Traceability** and **Stock**; add a product with its supplier and place, both required and only from the lists (Fridge, Goods in or Warehouse; its batch code follows) and tick where it belongs, tap one to rename it, change supplier, place or unit, or delete it.
 
 ## How it works
 - A single self-contained HTML file: plain HTML, CSS and vanilla JavaScript. No backend, no build step for the user, no dependencies other than pdf.js, loaded only when a PDF roster is uploaded and checked with an integrity hash (SRI). The Inter font is embedded.
